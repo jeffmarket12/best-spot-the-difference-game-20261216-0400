@@ -1,8 +1,8 @@
 # Twin Lantern Cove - Spot the Difference
 
-[![Bounty](https://make.fun/c/best-spot-the-difference-game-20261216-0400/badge/bounty.svg)](https://make.fun/c/best-spot-the-difference-game-20261216-0400)
-[![Rank](https://make.fun/c/best-spot-the-difference-game-20261216-0400/badge/rank.svg)](https://make.fun/c/best-spot-the-difference-game-20261216-0400)
-[![Reward](https://make.fun/c/best-spot-the-difference-game-20261216-0400/badge/reward.svg)](https://make.fun/c/best-spot-the-difference-game-20261216-0400)
+[![bounty](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/jeffmarket12/best-spot-the-difference-game-20261216-0400/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/jeffmarket12/best-spot-the-difference-game-20261216-0400/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 
 Welcome to Twin Lantern Cove, a relaxing yet challenging spot-the-difference game set in a twilight harbor.
 
