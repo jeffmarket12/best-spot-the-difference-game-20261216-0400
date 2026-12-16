@@ -226,24 +226,36 @@ function drawCover() {
     drawScene(ctx, 0, 0, WIDTH / 2, HEIGHT, new Set(), performance.now());
     drawScene(ctx, WIDTH / 2, 0, WIDTH / 2, HEIGHT, new Set(diffIds), performance.now());
 
-    // Translucent title band
-    ctx.fillStyle = 'rgba(13, 19, 38, 0.75)';
-    ctx.fillRect(0, HEIGHT * 0.3, WIDTH, HEIGHT * 0.4);
+    // Translucent title band, sized to hold every cover line
+    ctx.fillStyle = "rgba(13, 19, 38, 0.78)";
+    ctx.fillRect(0, HEIGHT * 0.27, WIDTH, HEIGHT * 0.46);
 
-    ctx.fillStyle = '#fff';
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 72px sans-serif';
-    ctx.fillText('Twin Lantern Cove', WIDTH / 2, HEIGHT / 2 - 40);
-    
-    ctx.font = 'bold 32px sans-serif';
-    ctx.fillStyle = '#ffb703';
-    ctx.fillText('Click the differences!', WIDTH / 2, HEIGHT / 2 + 20);
-    
-    ctx.font = '24px sans-serif';
-    ctx.fillStyle = '#fff';
-    ctx.fillText(`Level ${state.levelIdx + 1}: ${level.name}`, WIDTH / 2, HEIGHT / 2 + 70);
-    ctx.fillText('Press ENTER or CLICK to Start', WIDTH / 2, HEIGHT / 2 + 110);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 72px sans-serif";
+    ctx.fillText("Twin Lantern Cove", WIDTH / 2, HEIGHT / 2 - 70);
+
+    ctx.font = "bold 32px sans-serif";
+    ctx.fillStyle = "#ffb703";
+    ctx.fillText("Click the differences!", WIDTH / 2, HEIGHT / 2 - 20);
+
+    ctx.font = "bold 26px sans-serif";
+    ctx.fillStyle = "#fff";
+    ctx.fillText(level.name, WIDTH / 2, HEIGHT / 2 + 25);
+
+    ctx.font = "22px sans-serif";
+    ctx.fillStyle = "#cfe3ff";
+    ctx.fillText(`${level.diffs.length} differences · ${level.time} seconds · wrong clicks cost time`, WIDTH / 2, HEIGHT / 2 + 60);
+
+    ctx.font = "20px sans-serif";
+    ctx.fillStyle = "#9fb3d9";
+    ctx.fillText("H hint   ·   P pause   ·   M mute   ·   R restart", WIDTH / 2, HEIGHT / 2 + 92);
+
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillStyle = "#fff";
+    ctx.fillText("Press ENTER or CLICK to Start", WIDTH / 2, HEIGHT / 2 + 132);
 }
+
 
 function drawWin() {
     ctx.fillStyle = 'rgba(0,0,0,0.8)';
