@@ -29,6 +29,8 @@ export function applyShot(state) {
         state.levelIdx = 2;
         state.score = 1250;
         state.stars = 3;
+        state.totalTime = 30;
+        state.time = 19;
         const level = LEVELS[2];
         state.found = new Set(level.diffs.map(d => d.id));
     }

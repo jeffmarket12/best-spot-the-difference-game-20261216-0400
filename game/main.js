@@ -258,24 +258,134 @@ function drawCover() {
 
 
 function drawWin() {
-    ctx.fillStyle = 'rgba(0,0,0,0.8)';
+    ctx.save();
+
+    // Dim overlay
+    ctx.fillStyle = 'rgba(8,12,28,0.62)';
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    ctx.fillStyle = '#fff';
+
+    // Deterministic falling confetti
+    const confettiColors = ['#ffb703', '#2ec4b6', '#ff5d8f', '#ffffff', '#ffd166'];
+    const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : 0;
+    for (let i = 0; i < 80; i++) {
+        const color = confettiColors[i % confettiColors.length];
+        const alpha = 0.55 + ((i * 17) % 35) / 100;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+
+        const x = (i * 37 + (i % 7) * 11) % WIDTH;
+        const speed = 0.5 + (i % 5) * 0.2;
+        const y = (i * 23 + now * 0.05 * speed) % (HEIGHT + 40) - 20;
+
+        const size = 6 + (i % 5);
+        if (i % 2 === 0) {
+            ctx.beginPath();
+            ctx.arc(x, y, size / 2, 0, Math.PI * 2);
+            ctx.fill();
+        } else {
+            ctx.fillRect(x - size / 2, y - size / 2, size, size);
+        }
+    }
+    ctx.globalAlpha = 1.0;
+
+    // Centered rounded panel
+    const panelX = 330;
+    const panelY = 150;
+    const panelW = 620;
+    const panelH = 420;
+    const panelR = 28;
+
+    ctx.fillStyle = 'rgba(15,23,48,0.94)';
+    ctx.strokeStyle = '#ffb703';
+    ctx.lineWidth = 3;
+
+    if (typeof ctx.roundRect === 'function') {
+        ctx.beginPath();
+        ctx.roundRect(panelX, panelY, panelW, panelH, panelR);
+        ctx.fill();
+        ctx.stroke();
+    } else {
+        ctx.fillRect(panelX, panelY, panelW, panelH);
+        ctx.strokeRect(panelX, panelY, panelW, panelH);
+    }
+
+    // Fainter inner stroke inset by 10px
+    ctx.strokeStyle = 'rgba(255,183,3,0.35)';
+    ctx.lineWidth = 1;
+    if (typeof ctx.roundRect === 'function') {
+        ctx.beginPath();
+        ctx.roundRect(panelX + 10, panelY + 10, panelW - 20, panelH - 20, Math.max(0, panelR - 10));
+        ctx.stroke();
+    } else {
+        ctx.strokeRect(panelX + 10, panelY + 10, panelW - 20, panelH - 20);
+    }
+
+    // Inside content (all centered)
     ctx.textAlign = 'center';
-    ctx.font = 'bold 64px sans-serif';
-    ctx.fillText('LEVEL CLEAR!', WIDTH / 2, HEIGHT / 2 - 80);
-    
-    ctx.font = '32px sans-serif';
-    ctx.fillText(`Score: ${state.score}`, WIDTH / 2, HEIGHT / 2 - 20);
-    
-    // Stars
-    ctx.font = '64px sans-serif';
-    let stars = '';
-    for(let i=0; i<3; i++) stars += i < state.stars ? '★' : '☆';
-    ctx.fillText(stars, WIDTH / 2, HEIGHT / 2 + 50);
-    
+
+    // LEVEL CLEAR!
+    ctx.font = 'bold 60px sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('LEVEL CLEAR!', WIDTH / 2, 240);
+
+    // Gold underline bar
+    ctx.fillStyle = '#ffb703';
+    ctx.fillRect(WIDTH / 2 - 90, 256, 180, 6);
+
+    // Differences found message
     ctx.font = '24px sans-serif';
-    ctx.fillText('Press ENTER for Next Level', WIDTH / 2, HEIGHT / 2 + 120);
+    ctx.fillStyle = '#9fe8ff';
+    ctx.fillText(`All ${LEVELS[state.levelIdx].diffs.length} differences found!`, WIDTH / 2, 298);
+
+    // Three stars at y 372
+    ctx.font = '76px sans-serif';
+    const starXs = [WIDTH / 2 - 90, WIDTH / 2, WIDTH / 2 + 90];
+    for (let i = 0; i < 3; i++) {
+        if (i < state.stars) {
+            ctx.fillStyle = '#ffb703';
+            ctx.shadowColor = '#ffb703';
+            ctx.shadowBlur = 18;
+            ctx.fillText('★', starXs[i], 372);
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+        } else {
+            ctx.fillStyle = 'rgba(255,255,255,0.22)';
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.fillText('☆', starXs[i], 372);
+        }
+    }
+
+    // Score
+    ctx.font = 'bold 34px sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(`Score: ${state.score}`, WIDTH / 2, 428);
+
+    // Time left
+    ctx.font = '22px sans-serif';
+    ctx.fillStyle = '#cfe3ff';
+    ctx.fillText(`Time left: ${Math.ceil(state.time)}s`, WIDTH / 2, 460);
+
+    // Gold pill button
+    const btnW = 440;
+    const btnH = 54;
+    const btnX = WIDTH / 2 - btnW / 2;
+    const btnY = 486;
+
+    ctx.fillStyle = '#ffb703';
+    if (typeof ctx.roundRect === 'function') {
+        ctx.beginPath();
+        ctx.roundRect(btnX, btnY, btnW, btnH, btnH / 2);
+        ctx.fill();
+    } else {
+        ctx.fillRect(btnX, btnY, btnW, btnH);
+    }
+
+    ctx.font = 'bold 22px sans-serif';
+    ctx.fillStyle = '#1a1a2e';
+    ctx.fillText('Press ENTER for Next Level', WIDTH / 2, 521);
+
+    ctx.restore();
 }
 
 function drawOverlay(title, sub) {
